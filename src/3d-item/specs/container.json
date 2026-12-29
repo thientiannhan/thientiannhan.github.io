@@ -1,0 +1,155 @@
+{
+  "name": "ISO-style shipping container",
+  "version": 1,
+  "profile": "procedural-generic",
+  "scope": "Editable standalone procedural reconstruction draft; not a completed Forge-certified run",
+  "reference": {
+    "observed": [
+      "Red-orange long corrugated container side above the truck chassis (screenshot 1)",
+      "Colored rectangular steel containers, stacked with end-door panels, vertical locking rods and corner hardware (screenshot 2)"
+    ],
+    "inferred": [
+      "Nominal 40-foot proportions and dimensions in metres, with optional length for 20-foot units",
+      "Unseen roof profile, underside crossmembers, rear wall and interior deck",
+      "Conservative door swing and lock-bar arrangement"
+    ],
+    "unknown": [
+      "Exact manufacturer's ISO subtype",
+      "Container dimensions and finish calibration",
+      "Legible identification, serials or marks",
+      "Hidden hardware and wear"
+    ]
+  },
+  "coordinateFrame": {
+    "units": "metres",
+    "upAxis": "+Y",
+    "longAxis": "+X",
+    "floorPlane": 0,
+    "doorEnd": "+X",
+    "origin": "centre of stacking footprint"
+  },
+  "parameters": {
+    "length": {
+      "default": 12.19,
+      "type": "number"
+    },
+    "width": {
+      "default": 2.44,
+      "type": "number"
+    },
+    "height": {
+      "default": 2.59,
+      "type": "number"
+    },
+    "color": {
+      "default": "#ec532a",
+      "type": "Three.ColorRepresentation"
+    },
+    "detail": {
+      "default": "full",
+      "values": [
+        "full",
+        "low"
+      ]
+    },
+    "doorAngle": {
+      "default": 0,
+      "units": "radians",
+      "range": [
+        0,
+        1.634
+      ]
+    },
+    "static": {
+      "default": false,
+      "type": "boolean",
+      "note": "merge all closed panels by material; no door runtime controls"
+    }
+  },
+  "detailInventory": [
+    {
+      "part": "shell_paint",
+      "cue": "orange side channels",
+      "construction": "continuous folded side sheet, trapezoidal relief and roof profiles",
+      "topology": "conforming-shell"
+    },
+    {
+      "part": "shell_frame",
+      "cue": "straight perimeter rails and corner structure",
+      "construction": "separate rigid rail and post volumes",
+      "topology": "assembled-solid"
+    },
+    {
+      "part": "shell_dark",
+      "cue": "corner castings",
+      "construction": "shallow dark plate proxy for the casting recess, not a measured hole",
+      "topology": "surface-relief"
+    },
+    {
+      "part": "door_hinge_left / door_hinge_right",
+      "cue": "distinct door leaves, panel seam",
+      "construction": "two local-axis groups with pressed leaf borders",
+      "topology": "assembled-solid"
+    },
+    {
+      "part": "door_hinge_*_steel",
+      "cue": "vertical lock rods and hinges",
+      "construction": "cylinder rods, hinge barrels and latch brackets",
+      "topology": "assembled-solid"
+    },
+    {
+      "part": "door_hinge_*_marking",
+      "cue": "neutral small markings",
+      "construction": "small color plate; no copied branding or serials",
+      "topology": "material-only"
+    },
+    {
+      "part": "shell_floor",
+      "cue": "deck not visible",
+      "construction": "inferred timber-colored interior deck",
+      "topology": "assembled-solid"
+    },
+    {
+      "part": "shell_frame",
+      "cue": "underbody framing not visible",
+      "construction": "inferred repeated support crossmembers",
+      "topology": "assembled-solid"
+    }
+  ],
+  "materials": {
+    "paint": {
+      "metalness": 0.28,
+      "roughness": 0.63,
+      "note": "opaque colored paint interpreted from screenshots"
+    },
+    "frame": {
+      "metalness": 0.33,
+      "roughness": 0.58
+    },
+    "steel": {
+      "metalness": 0.7,
+      "roughness": 0.4
+    },
+    "recess": {
+      "metalness": 0.1,
+      "roughness": 0.78
+    }
+  },
+  "animation": {
+    "pivots": [
+      "door_hinge_left",
+      "door_hinge_right"
+    ],
+    "helper": "userData.setDoorAngle(angle)",
+    "note": "For closed stacking, use doorAngle=0."
+  },
+  "performance": {
+    "fullDefaultDrawCalls": 16,
+    "fullDefaultTriangles": 3212,
+    "lowDefaultDrawCalls": 11,
+    "lowDefaultTriangles": 1406,
+    "approach": "merged material batches, immutable shared templates per dimensions/color/LOD; distinct articulated door groups",
+    "lowStaticDrawCalls": 5,
+    "fullStaticDrawCalls": 7
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "name": "European container tractor and skeletal trailer",
+  "sourceImage": "../../refs-logistics/1/IMG_8515.jpg (relative to this spec in authoring workspace; user-provided reference)",
+  "method": "Original editable hard-surface geometry following img2threejs procedural-generic detail inventory and fit principles (not a Forge generated or fully gated asset)",
+  "qualityContract": {
+    "fidelity": "Stylized-realistic browser hero; side silhouette fidelity prioritized",
+    "dominantFeatures": [
+      "dark charcoal aerodynamic tractor cab",
+      "orange ISO container",
+      "three trailer axles",
+      "tractor front and rear axle",
+      "visible side guards, dark chassis, wheel hubs"
+    ],
+    "targetTriangleBudget": 50000,
+    "units": "metres inferred; no image-calibrated dimensions",
+    "axes": {
+      "up": "Y",
+      "forward": "+X",
+      "wheelAxle": "Z"
+    },
+    "verifiedTriangleCount": 41738,
+    "verifiedMeshNodes": 276,
+    "notes": "Repeated tread ribs and locking nuts are instanced per axle; full PBR and visual gates not independently measured."
+  },
+  "coordinateFrame": {
+    "ground": "y=0",
+    "vehicleForward": "+X",
+    "containerBaseHeight": 1.305,
+    "hitchPivot": [
+      3.47,
+      0,
+      0
+    ],
+    "xMinApprox": -7.8,
+    "xMaxApprox": 7.8
+  },
+  "componentHierarchy": [
+    {
+      "name": "Skeletal trailer",
+      "parent": "root",
+      "geometry": "twin extruded steel rail chassis, flanges, crossmembers; three axles",
+      "pivot": "kingpin, Y rotation"
+    },
+    {
+      "name": "Removable ISO container",
+      "parent": "Skeletal trailer",
+      "geometry": "container factory",
+      "socket": "deck and 4 twistlocks"
+    },
+    {
+      "name": "Tractor unit",
+      "parent": "root",
+      "geometry": "bevel-extruded notched cab profile, sloping front windscreen, side glazing, radiator grille, chassis and tanks"
+    },
+    {
+      "name": "Axle pivots",
+      "parent": "Skeletal trailer and Tractor unit",
+      "geometry": "lathed tire sidewall, tread ribs, explicit hubs and paired tires",
+      "pivot": "local Z rotation"
+    }
+  ],
+  "detailInventory": [
+    {
+      "cue": "Repeated side tires",
+      "method": "lathe shoulder profile, shared geometry, independent axle pivots",
+      "component": "axle pivot"
+    },
+    {
+      "cue": "Metallic hub and nuts",
+      "method": "stepped metal discs, torus ring and eight radial nuts",
+      "component": "wheel"
+    },
+    {
+      "cue": "Chassis rails and guard",
+      "method": "long box girders with top/bottom flanges, crossmembers and guard bars",
+      "component": "trailer"
+    },
+    {
+      "cue": "Cab front raked windscreen",
+      "method": "sloping quadrilateral panel and layered rubber border, wiper arms and blades",
+      "component": "tractor"
+    },
+    {
+      "cue": "Dark aerodynamic cab",
+      "method": "beveled shaped profile extrusion with wheel aperture notch; separate deflector",
+      "component": "tractor"
+    },
+    {
+      "cue": "Cab windows",
+      "method": "gasketed trapezoidal side extrusions and glass reflection panel",
+      "component": "tractor"
+    },
+    {
+      "cue": "Front lamps and side mirrors",
+      "method": "layered dark recesses, lens plates and metal mirror backing",
+      "component": "tractor"
+    },
+    {
+      "cue": "Door seam, vent and lower steps",
+      "method": "fine physical seams, grip ribs and metal steps",
+      "component": "tractor"
+    },
+    {
+      "cue": "Underbody tanks",
+      "method": "circular tank sections, mounting straps and battery packs",
+      "component": "tractor"
+    },
+    {
+      "cue": "Orange ISO container",
+      "method": "independent container factory seated on deck",
+      "component": "container"
+    }
+  ],
+  "inferred": [
+    "Cab front and rear glazing shape and grille pattern",
+    "truck width and length, fuel tanks and chassis structure",
+    "rear lights, antenna, axle inner tire configuration and hidden structure",
+    "exact brand decals intentionally omitted"
+  ],
+  "interaction": {
+    "wheels": "root.userData.wheels",
+    "rotateWheels": "root.userData.setWheelTravel(metres)",
+    "articulation": "root.userData.trailer.rotation.y",
+    "cargo": "root.userData.container"
+  },
+  "reviewLimit": "Source is a low-resolution single oblique side screenshot. No exact make, dimensions, hidden geometry or calibrated fidelity measurements can be inferred from it."
+}

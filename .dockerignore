@@ -1,0 +1,33 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+
+# Local staging, QA & internal working docs
+assets-input/
+qa-v2.*/
+scripts/qa-*.mjs
+scripts/profile-*.mjs
+docs/DESIGN_SPEC.md
+docs/PORTFOLIO_SCROLLYTELLING_SPEC.md
+
+# 3D authoring artifacts (keep clean procedural models/specs + export script)
+src/3d-item/node_modules/
+src/3d-item/reviews/
+src/3d-item/Logistics-3D-Preview.html
+src/3d-item/package.json
+src/3d-item/package-lock.json
+src/3d-item/README.md
+src/3d-item/*-check.mjs
+src/3d-item/standalone.mjs
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

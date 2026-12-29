@@ -1,0 +1,23 @@
+{
+  "name": "Port reach stacker",
+  "factory": "models/reachstacker.js",
+  "profile": "standalone procedural, editable Three.js hard-surface",
+  "reference": "refs-logistics/2/IMG_8516.png (visible side-view frame)",
+  "coordinateFrame": {"units":"metres (illustrative, not measured)", "up":"+Y", "front":"+X", "groundY":0},
+  "observed": ["Blue-teal low industrial chassis with darker raised tail", "Two large wheels visible on reference side", "Central offset glazed operator cab", "Long black telescoping rectangular boom", "Angled hydraulic lift member", "Horizontal hazard-striped head holding container end-on"],
+  "inferred": ["Four-wheel symmetric chassis based on side silhouette; hidden axle construction and rear view unknown", "Cab structure, seat, radiator, hubs, tread, mirrors and rails are neutral generic engineering details","Approximate size: 10.6 m chassis length, 4.3 m width, 4.3 m cab height","Container spreader configured for a generic 20-ft crosswise load"],
+  "components": [
+    {"name":"Chassis","method":"Bevelled extruded XY profiles plus longitudinal rails","cue":"Rounded rear counterweight and flat low front deck", "datum":"wheel centre above ground, Y=1.068"},
+    {"name":"Tires","method":"Lathe radial section with independent tire tread and recessed metal hubs","cue":"large dark wheels with raised centre hubs","datum":"X=-3.3 or +3.25, Z=±1.79"},
+    {"name":"Cab","method":"Transparent glazing mounted to individual structural frame posts and rails, seat/control geometry","cue":"rectangular dark-glazed box offset beside boom","datum":"X=.1, Y=2.08, Z=1.06"},
+    {"name":"Rear pivot cheeks","method":"bevelled extrusions with real concentric cylindrical pin","cue":"raised rear mount supports slope of boom","datum":"X=-3.45, Y=3.64, Z=0"},
+    {"name":"Boom","method":"outer tapered structural profile, guide sleeve, inner translating profile and visible hydraulic line","datum":"Elevation boom hinge, local X axis slides","cue":"long black tapered arm and rectangular telescoping extension"},
+    {"name":"Hydraulic actuator","method":"two separate grounded barrel/rod assemblies, visually constrained to fixed chassis and boom eyes","cue":"angled polished cylinder beneath boom","datum":"base at X=2.73, Y=1.82, Z=±.67"},
+    {"name":"Spreader","method":"self-levelling head, swivelling frame, corner twist-lock assemblies and diagonal safety strip relief","cue":"hazard-strip head atop end-on container","datum":"boom tip; independent yaw about +Y"}
+  ],
+  "materials":["blue-teal enamel", "graphite structural steel", "rubber", "oxidised rim metal", "glazing", "chrome hydraulic rod", "industrial safety yellow", "marker lights"],
+  "animation":{"wheels":"rotation.z", "setLift":{"angleRadians":[0.2,1.03], "extensionMetres":[0,4.85]},"setSpreaderRotation":"yaw radians","containerSocket":"top-centre, local long axis Z, container extends down"},
+  "fidelity":"Reference-matched silhouette and visible structural features; inferred dimensions/rear/internal details. Illustrative animation only, not a physically measured asset or engineered motion.",
+  "performance":{"targetTriangles":40000,"fixedRepeatMethod":"instanced tire tread, fasteners, and radiator divider geometry"},
+  "verification":"Node runtime geometry and animation sanity checked; see reviews/reachstacker.md. Not full img2threejs Forge acceptance"
+}

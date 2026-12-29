@@ -1,0 +1,22 @@
+{
+  "asset": "Wide-body four-engine cargo jet",
+  "profile": "procedural generic, original approximation",
+  "reference": "IMG_8519.jpg (provided video screenshot; cropped overhead view)",
+  "coordinateFrame": {"up":"+Y","forward":"+X","span":"+/-Z","units":"metres (inferred)","origin":"near the mid-fuselage, in flight"},
+  "observations": ["White fuselage and swept wings", "Four nacelles under wings, two each side", "Dark cockpit windscreen", "Subtle light-grey wing panel lines", "Large wide-body freight aircraft"],
+  "inferences": ["70 m length; 65 m span", "Rounded nose, tapering aft fuselage and vertical fin", "Wing lower/side shape, nacelle intakes/exhaust, tailplanes, cockpit glazing construction", "Generic neutral livery; no exact registration or carrier logo", "Flight configuration, gear retracted"],
+  "unknowns": ["Exact aircraft make and variant; aft aircraft is out of frame", "Underside, tail details, landing gear, dimensions, precise colors and surface tolerances"],
+  "qualityContract": {"target":"High-resolution, editable hard-surface web geometry; convincing from overhead and three-quarter views","required":["Tapered smooth fuselage with separately seated cockpit windows", "Symmetric swept wings and tailplanes with airfoil sections", "Four hollow nacelle shells, fan pivots, pylon contacts", "Vertical tail, wing surface panel outlines, neutral PBR painted finish","named moving nodes"],"triangleBudget":55000,"uncertainty":"Model is a visually plausible approximation, not an exact technical replica."},
+  "components": [
+    {"id":"fuselage","method":"elliptical longitudinal section loft","material":"white painted aluminum","detail":"Rounded taper at radome and tail cone"},
+    {"id":"cockpit-glazing","method":"curved patches mapped to fuselage shell","material":"dark tinted glazing","detail":"Four visible split panes plus dark trim"},
+    {"id":"wing-left/right","method":"spanwise swept airfoil loft","material":"white/silver painted aluminum","detail":"swept taper, dihedral, panel seam outlines, slat/flap and aileron marks"},
+    {"id":"engine-1..4","method":"returned-wall axial revolved shell","material":"white nacelle, metal lip, charcoal interior","detail":"open intakes, fan hubs, exhaust cone and pylons"},
+    {"id":"tailplane-left/right","method":"swept airfoil loft","material":"white painted aluminum","detail":"elevator seam"},
+    {"id":"vertical-stabilizer","method":"rotated airfoil loft","material":"white painted aluminum","detail":"rudder seam"},
+    {"id":"navigation-lights","method":"small rounded shells","material":"colored lens"},
+    {"id":"cargo-access","method":"seated skin outlines","material":"dark-grey seam","detail":"side cargo door, access panels"}
+  ],
+  "animation": {"fanPivots":"group.userData.fans (rotatable around local X)","root":"animate position and pitch/roll/yaw","configuration":"flight, retracted gear"},
+  "reviewStatus":"Hand-authored procedural web approximation using img2threejs design methodology; formal Forge pass sequence not completed."
+}

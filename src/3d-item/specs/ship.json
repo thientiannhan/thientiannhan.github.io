@@ -1,0 +1,11 @@
+{
+  "name": "300m class red-hull container ship",
+  "factory": "createShip",
+  "type": "original procedural hard-surface web asset",
+  "coordinateFrame": {"front":"+X","up":"+Y","units":"metres","origin":"midships waterline"},
+  "reference_observations": ["Red above-water hull with gray lower hull", "Pronounced rounded bow and bulbous underwater form", "Dense cargo stacks forward and aft of white navigation bridge", "Multicoloured corrugated shipping boxes in uneven tiers", "Open foredeck with breakwater and mooring machinery"],
+  "construction": {"hull":"Smooth variable-width longitudinal hull loft; separate upper/lower paint, waterline strip and bulb", "cargo":"Instanced multicolored container boxes, edge beams, roof and outboard ribs, end hardware", "bridge":"Aft-midship white multi-level bridge with wrapped glass, radar mast, funnel and lifeboats", "foredeck":"Raised curved bulwark and breakwater, winches, bollards and anchor fittings", "railings":"Instanced short rail posts and deck-following bars"},
+  "options": {"hullColor":"Red by default, customizable", "deckColor":"Gray by default", "cargo":"false disables container stacks", "detail":"full or low (reduced corrugation and hinge geometry)", "length":"Nominal 300m; optional uniform scale"},
+  "animation": {"radar":"rotation.y", "propeller":"rotation.x"},
+  "limitations": ["Original generic 300m cargo ship inspired by supplied screenshots; exact commercial model not imported or duplicated", "Geometry of obscured areas and dimensions are inferred, not engineering documentation", "Full img2threejs Forge formal validation not completed"]
+}
