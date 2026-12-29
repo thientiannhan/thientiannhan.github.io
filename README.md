@@ -2,6 +2,18 @@
 
 Live site: **[https://thientiannhan.github.io/](https://thientiannhan.github.io/)**
 
+<p align="center">
+  <a href="https://thientiannhan.github.io/">
+    <img src="./docs/media/portfolio-preview.gif" alt="Interactive 3D Logistics & AI Portfolio — 8s Scroll Preview" width="100%" />
+  </a>
+  <br />
+  <sub>
+    8-second real scroll preview (reach-stacker &rarr; 3D truck sweep &rarr; gantry transfer onto ULCV) &middot;
+    <a href="https://thientiannhan.github.io/">Open live interactive portfolio &nearr;</a> &middot;
+    <a href="./docs/media/portfolio-preview.mp4">30 fps HD clip (8s, silent MP4)</a>
+  </sub>
+</p>
+
 A bilingual (`EN` / `VI`, English default) scrollytelling portfolio following a single freight container (`TIAN-2026`) across an unbroken six-phase 3D journey — from yard stack to reach-stacker swivel, highway turn, ship-to-shore gantry load, ocean voyage, and cloud-to-cargo-jet reveal into **About**, **Wefy AI Workflow**, and **five public-safe case studies**.
 
 ## Highlights
