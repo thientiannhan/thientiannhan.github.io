@@ -46,7 +46,6 @@ export function VoyageCanvas({
     let failed = false;
     let scene: { update: (p: number, t: number) => VoyageState; getStats: () => VoyageStats; resize: (w: number, h: number) => void; dispose: () => void } | null = null;
     let raf1 = 0;
-    let timerId = 0;
 
     if (!window.__voyagePerf) {
       window.__voyagePerf = { posterPaintedAt: null, sceneReadyAt: null, engine };
@@ -67,6 +66,7 @@ export function VoyageCanvas({
     }
 
     const markReady = () => {
+      if (cancelled || failed) return;
       if (window.__voyagePerf) {
         window.__voyagePerf.sceneReadyAt = Math.round(performance.now());
         window.__voyagePerf.engine = engine;
@@ -118,34 +118,28 @@ export function VoyageCanvas({
     };
     canvas.addEventListener('webglcontextlost', onContextLost);
 
-    // Paint poster & hero typography and yield 40ms BEFORE dynamically importing & initializing Three.js!
     raf1 = window.requestAnimationFrame(() => {
       if (cancelled) return;
       if (img && img.complete && img.naturalWidth > 0) recordPosterPaint();
-      timerId = window.setTimeout(() => {
-        if (cancelled) return;
-        void import('../three/VoyageScene')
-          .then(({ VoyageScene }) => {
-            if (cancelled) return;
-            const s3d = new VoyageScene(canvas, window.innerWidth <= 768);
-            scene = s3d;
-            s3d.update(getProgress(), performance.now() * 0.001);
-            registerScene(
-              (p, t) => s3d.update(p, t),
-              () => s3d.getStats(),
-            );
-            markReady();
-          })
-          .catch((err) => {
-            failTo2D(err instanceof Error ? err.message : 'WebGLRenderer failed to initialise.');
-          });
-      }, 40);
+      void import('../three/VoyageScene')
+        .then(({ VoyageScene }) => {
+          if (cancelled) return;
+          const s3d = new VoyageScene(canvas, window.innerWidth <= 768, markReady, failTo2D);
+          scene = s3d;
+          s3d.update(getProgress(), performance.now() * 0.001);
+          registerScene(
+            (p, t) => s3d.update(p, t),
+            () => s3d.getStats(),
+          );
+        })
+        .catch((err) => {
+          failTo2D(err instanceof Error ? err.message : 'WebGLRenderer failed to initialise.');
+        });
     });
 
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(raf1);
-      window.clearTimeout(timerId);
       img?.removeEventListener('load', recordPosterPaint);
       window.removeEventListener('resize', onResize);
       canvas.removeEventListener('webglcontextlost', onContextLost);
@@ -168,7 +162,7 @@ export function VoyageCanvas({
       <div className="voyage-yard-poster">
         <img
           ref={posterImgRef}
-          src={assetUrl('/assets/photos/gantry-sunset.jpg')}
+          src={assetUrl('/assets/photos/butterflies.png')}
           alt=""
           fetchPriority="high"
         />

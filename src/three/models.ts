@@ -473,7 +473,7 @@ export function buildReachStacker(): ReachStackerRig {
       glbHyds = [];
       if (hl) glbHyds.push({ grp: hl, rod: hl.getObjectByName('rsHydLeft_rod') ?? null, base: hl.position.clone(), side: -1 });
       if (hr) glbHyds.push({ grp: hr, rod: hr.getObjectByName('rsHydRight_rod') ?? null, base: hr.position.clone(), side: 1 });
-      if (!glbBoom || !glbSlide || !glbHead) return;
+      if (!glbBoom || !glbSlide || !glbHead) throw new Error('Missing reach stacker rig');
 
       const matSet = new Set<THREE.Material>();
       gltfScene.traverse((obj) => {

@@ -117,8 +117,7 @@ export class VoyageScene {
   private state: VoyageState = createEmptyVoyageState();
   private projGround = new THREE.Vector3();
   private rendererName = 'unknown';
-  private compileTimer = 0;
-  private modelTimer = 0;
+  private compileFrame = 0;
   private envReady = false;
   private modelsReady = false;
   private warmupStarted = false;
@@ -127,7 +126,12 @@ export class VoyageScene {
   private lastProgress = 0;
   private lastTimeSec = 0;
 
-  constructor(canvas: HTMLCanvasElement, isMobile: boolean) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    isMobile: boolean,
+    onYardRendered: () => void,
+    onFailure: (reason: string) => void,
+  ) {
     this.isMobile = isMobile;
     this.renderer = createSafeWebGLRenderer(canvas);
 
@@ -323,30 +327,49 @@ export class VoyageScene {
     this.resize(window.innerWidth, window.innerHeight);
     this.update(0, 0);
 
-    // Load optimized GLB assets asynchronously after frame 0 paints (procedural baseline stays instant & safe!)
-    this.modelTimer = window.setTimeout(() => {
-      if (this.disposed) return;
-      void loadStagedPortfolioModels(
-        {
-          heroContainer: (gltf) => this.heroContainer.applyGlb(gltf),
-          semiTruckCab: (gltf) => this.semiTruck.applyCabGlb(gltf),
-          semiTruckTrailer: (gltf) => this.semiTruck.applyTrailerGlb(gltf),
-          reachStacker: (gltf) => this.reachStacker.applyGlb(gltf),
-          containerShip: (gltf) => this.ship.applyGlb(gltf),
-          cargoPlane: (gltf) => this.jet.applyGlb(gltf),
-        },
-        () => this.disposed,
-      ).then((loaded) => {
-        if (this.disposed) return;
-        this.loadedModels = loaded;
-        this.modelsReady = true;
+    // Reveal only after both Yard swaps and environment setup. Other chapters load independently.
+    const pending = new Set<PortfolioModelKey>(['heroContainer', 'reachStacker']);
+    const yardApplied = (key: PortfolioModelKey) => {
+      pending.delete(key);
+      if (!pending.size && this.envReady) renderYard();
+    };
+    const renderYard = () => {
+      try {
         this.update(this.lastProgress, this.lastTimeSec);
-        this.scheduleGlbWarmup();
-      });
-    }, 80);
+        onYardRendered();
+      } catch {
+        onFailure('Unable to render Yard.');
+      }
+    };
+    void loadStagedPortfolioModels(
+      {
+        heroContainer: (gltf) => {
+          this.heroContainer.applyGlb(gltf);
+          yardApplied('heroContainer');
+        },
+        reachStacker: (gltf) => {
+          this.reachStacker.applyGlb(gltf);
+          yardApplied('reachStacker');
+        },
+        semiTruckCab: (gltf) => this.semiTruck.applyCabGlb(gltf),
+        semiTruckTrailer: (gltf) => this.semiTruck.applyTrailerGlb(gltf),
+        containerShip: (gltf) => this.ship.applyGlb(gltf),
+        cargoPlane: (gltf) => this.jet.applyGlb(gltf),
+      },
+      () => this.disposed,
+      (key) => {
+        if (pending.has(key)) onFailure('Unable to load ' + key);
+      },
+    ).then((loaded) => {
+      if (this.disposed) return;
+      this.loadedModels = loaded;
+      this.modelsReady = true;
+      this.update(this.lastProgress, this.lastTimeSec);
+      this.scheduleGlbWarmup();
+    });
 
     // Defer HDRI PMREM generation and shader warm-up so frame 0 paints immediately on cold loads
-    this.compileTimer = window.setTimeout(() => {
+    this.compileFrame = window.requestAnimationFrame(() => {
       if (this.disposed) return;
       try {
         const pmrem = new THREE.PMREMGenerator(this.renderer);
@@ -387,10 +410,10 @@ export class VoyageScene {
       }
       this.envReady = true;
       if (!this.disposed) {
-        this.renderer.render(this.scene, this.camera);
+        if (!pending.size) renderYard();
         this.scheduleGlbWarmup();
       }
-    }, 220);
+    });
   }
 
   private scheduleGlbWarmup(): void {
@@ -608,8 +631,7 @@ export class VoyageScene {
 
   dispose(): void {
     this.disposed = true;
-    window.clearTimeout(this.compileTimer);
-    window.clearTimeout(this.modelTimer);
+    window.cancelAnimationFrame(this.compileFrame);
     for (const h of this.warmupHandles) {
       if (h.kind === 'idle' && typeof window.cancelIdleCallback === 'function') {
         window.cancelIdleCallback(h.id);

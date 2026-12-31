@@ -41,6 +41,7 @@ function resolveModelUrl(raw: string): string {
 export async function loadStagedPortfolioModels(
   handlers: ModelSwapHandlers,
   isCancelled: () => boolean = () => false,
+  onFailure?: (key: PortfolioModelKey) => void,
 ): Promise<PortfolioModelKey[]> {
   if (typeof window === 'undefined') return [];
 
@@ -64,10 +65,12 @@ export async function loadStagedPortfolioModels(
     (Object.entries(handlers) as Array<[PortfolioModelKey, ((scene: THREE.Group) => void) | undefined]>).map(
       async ([key, apply]) => {
         const rawUrl = paths[key] ?? DEFAULT_PATHS[key];
-        if (!apply || !rawUrl || isCancelled()) return;
+        if (!apply || isCancelled()) return;
         try {
+          if (!rawUrl) throw new Error('Missing model URL');
           const gltf = await loader.loadAsync(resolveModelUrl(rawUrl));
           if (isCancelled()) return;
+          if (!gltf.scene.getObjectByProperty('isMesh', true)) throw new Error('Empty model');
           gltf.scene.traverse((obj) => {
             if ((obj as THREE.Mesh).isMesh) {
               const mesh = obj as THREE.Mesh;
@@ -83,7 +86,9 @@ export async function loadStagedPortfolioModels(
           apply(gltf.scene);
           loaded.push(key);
         } catch (err) {
-          console.warn(`[models] Kept procedural fallback for ${key}:`, err);
+          if (isCancelled()) return;
+          onFailure?.(key);
+          console.warn(`[models] Failed to load ${key}:`, err);
         }
       },
     ),

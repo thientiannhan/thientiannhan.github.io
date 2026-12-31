@@ -25,7 +25,7 @@
       content="Interactive 3D scrollytelling portfolio of Huỳnh Thiện Nhân (Tian), Product Owner and AI Systems Architect in logistics."
     />
     <meta name="twitter:image" content="https://thientiannhan.github.io/assets/photos/gantry-sunset.jpg" />
-    <link rel="preload" as="image" href="./assets/photos/gantry-sunset.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="./assets/photos/butterflies.png" fetchpriority="high" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <link rel="shortcut icon" href="./favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -48,8 +48,22 @@
     </noscript>
     <style>
       .boot-shell { position: fixed; inset: 0; background: #fff; font-family: system-ui, -apple-system, sans-serif; color: #0e1726; overflow: hidden; }
-      .boot-shell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 58%; }
-      .boot-shell__scrim { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 36%, rgba(255,255,255,0.32) 64%, rgba(255,255,255,0.06) 100%); }
+      /* Shared by the boot shell and React so hydration preserves the crop. */
+      .boot-shell img, .voyage-yard-poster img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 49%;
+      }
+      .boot-shell__scrim, .voyage-yard-poster__scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(#ffffffe6, transparent 19%),
+                    linear-gradient(100deg, #ffffffef, #ffffffbd 30%, transparent 62%);
+      }
+      @media (max-aspect-ratio: 1/1) {
+        .boot-shell img, .voyage-yard-poster img { object-position: 54% 35%; transform: scale(1.33); transform-origin: 67% 11%; }
+        .boot-shell__scrim, .voyage-yard-poster__scrim {
+          background: linear-gradient(#fffffff5, #ffffffcf 32%, transparent 55%);
+        }
+      }
       .boot-shell__copy { position: relative; z-index: 1; padding: clamp(72px, 8.8vh, 92px) clamp(20px, 5vw, 64px); max-width: min(500px, 60vw); }
       .boot-shell__sub { margin: 0 0 8px; font-size: 0.84rem; font-weight: 500; color: #0A4595; }
       .boot-shell__h1 { margin: 0; font-size: clamp(2.35rem, min(5vw, 8.2dvh), 4.5rem); line-height: 0.96; letter-spacing: -0.035em; font-weight: 800; }
@@ -59,7 +73,7 @@
   <body>
     <div id="root">
       <div class="boot-shell" aria-hidden="true">
-        <img src="./assets/photos/gantry-sunset.jpg" alt="" fetchpriority="high" />
+        <img src="./assets/photos/butterflies.png" alt="" fetchpriority="high" />
         <div class="boot-shell__scrim"></div>
         <div class="boot-shell__copy">
           <p class="boot-shell__sub">Huỳnh Thiện Nhân (Tian) · Product Owner &amp; AI Systems Architect</p>
